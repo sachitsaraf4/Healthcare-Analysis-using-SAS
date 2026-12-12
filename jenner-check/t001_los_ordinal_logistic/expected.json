@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-12T15:49:44.448195Z",
+  "_captured_run_id": "r_e7fc2364c55d45cf8ffd66cd8175b7b2",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.X1 has 99 observations and 15 variables.",
+    "NOTE: The data set WORK.PREDICTION has 19 observations and 26 variables.",
+    "NOTE: PROCEDURE LOGISTIC used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.",
+      "The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable."
+    ]
+  }
+}

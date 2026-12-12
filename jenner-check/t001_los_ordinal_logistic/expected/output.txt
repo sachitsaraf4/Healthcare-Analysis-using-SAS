@@ -1,0 +1,558 @@
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.X1                Observations          99
+                         Member Type          DATA                   Variables             15
+                         Engine               PARQUET                Indexes               0
+                         Created              12/12/2026 15:49:28    Observation Length    232
+                         Last Modified        12/12/2026 15:49:28    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Data Set Page Size  24576
+ Max Obs per Page    105
+ Filename            /tmp/work/r_e7fc2364c55d45cf8ffd66cd8175b7b2/work/84c9ba4b-0f22-43de-827d-8e37d2b4a349/x1.parquet
+ Release Created     1.5.139
+ Host Created        LINUX
+ Inode Number        15815568
+ Access Permission   rw-r--r--
+ File Size (bytes)   11969
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                        #    Variable                 Type    Len
+
+                                       14    admission_deposit        Num       8
+                                       13    age                      Char     20
+                                        5    available_extra_rooms    Num       8
+                                        9    bed_grade                Num       8
+                                        1    case_id                  Num       8
+                                        3    city_code_hospital       Num       8
+                                        6    department               Char     20
+                                        4    hospital_region_code     Char     20
+                                        2    hospital_type_code       Char     20
+                                       11    severity_of_illness      Char     20
+                                       15    stay                     Char     20
+                                       10    type_of_admission        Char     20
+                                       12    visitors_with_patient    Num       8
+                                        8    ward_facility_code       Char     20
+                                        7    ward_type                Char     20
+
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.TRAIN             Observations          80
+                         Member Type          DATA                   Variables             15
+                         Engine               PARQUET                Indexes               0
+                         Created              12/12/2026 15:49:29    Observation Length    216
+                         Last Modified        12/12/2026 15:49:29    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  24576
+Max Obs per Page    113
+Filename            /tmp/work/r_e7fc2364c55d45cf8ffd66cd8175b7b2/work/84c9ba4b-0f22-43de-827d-8e37d2b4a349/train.parquet
+Release Created     1.5.139
+Host Created        LINUX
+Inode Number        15815580
+Access Permission   rw-r--r--
+File Size (bytes)   11864
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                        #    Variable                 Type    Len
+
+                                       11    admission_deposit        Num       8
+                                       10    age                      Char     20
+                                        3    available_extra_rooms    Num       8
+                                       14    bed_grade                Char      1
+                                       15    city_code_hospital       Char      2
+                                        4    department               Char     20
+                                        2    hospital_region_code     Char     20
+                                        1    hospital_type_code       Char     20
+                                        8    severity_of_illness      Char     20
+                                       12    stay                     Char     20
+                                        7    type_of_admission        Char     20
+                                       13    UnitSize                 Num       8
+                                        9    visitors_with_patient    Num       8
+                                        6    ward_facility_code       Char     20
+                                        5    ward_type                Char     20
+
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          stay            
+                                      Number of Response Levels  9               
+                                      Model                      cumulative logit
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+
+                                        Ordered Value  stay      Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  81-90                   3
+                                                    2  71-80                   1
+                                                    3  61-70                   1
+                                                    4  51-60                  10
+                                                    5  41-50                   4
+                                                    6  31-40                  11
+                                                    7  21-30                  27
+                                                    8  11-20                  18
+                                                    9  0-10                    5
+
+                           Probabilities modeled are cumulated over the lower Ordered Values.
+
+                                                Class Level Information
+
+                                                                        Design Variables
+ Class               Value
+ ------------------  ------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ bed_grade           1                          1         0         0
+                     2                          0         1         0
+                     3                          0         0         1
+                     4                         -1        -1        -1
+ city_code_hospital  1                          1         0         0         0         0         0         0         0
+                     10                         0         1         0         0         0         0         0         0
+                     11                         0         0         1         0         0         0         0         0
+                     13                         0         0         0         1         0         0         0         0
+                     2                          0         0         0         0         1         0         0         0
+                     3                          0         0         0         0         0         1         0         0
+                     4                          0         0         0         0         0         0         1         0
+                     5                          0         0         0         0         0         0         0         1
+                     6                          0         0         0         0         0         0         0         0
+                     7                          0         0         0         0         0         0         0         0
+                     9                         -1        -1        -1        -1        -1        -1        -1        -1
+ department          TB & Chest disease         1         0         0         0
+                     anesthesia                 0         1         0         0
+                     gynecology                 0         0         1         0
+                     radiotherapy               0         0         0         1
+                     surgery                   -1        -1        -1        -1
+ ward_type           P                          1         0         0         0
+                     Q                          0         1         0         0
+                     R                          0         0         1         0
+                     S                          0         0         0         1
+                     T                         -1        -1        -1        -1
+
+                                                                        Design Variables
+                               Class               Value
+                               ------------------  ------------------  --------  --------
+                               bed_grade           1
+                                                   2
+                                                   3
+                                                   4
+                               city_code_hospital  1                          0         0
+                                                   10                         0         0
+                                                   11                         0         0
+                                                   13                         0         0
+                                                   2                          0         0
+                                                   3                          0         0
+                                                   4                          0         0
+                                                   5                          0         0
+                                                   6                          1         0
+                                                   7                          0         1
+                                                   9                         -1        -1
+                               department          TB & Chest disease
+                                                   anesthesia
+                                                   gynecology
+                                                   radiotherapy
+                                                   surgery
+                               ward_type           P
+                                                   Q
+                                                   R
+                                                   S
+                                                   T
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                    Score Test for the Proportional Odds Assumption
+
+                                    Chi-Square        DF  Pr > ChiSq
+                                    ----------  --------  ----------
+                                      391.6168       147      <.0001
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               302.514                   308.471
+                                  SC                321.570                   377.550
+                                  -2 Log L          286.514                   250.471
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     36.0431        21      0.0216
+                                   Score                26.9119        21      0.1738
+                                   Wald                 26.5655        21      0.1857
+
+                                              Type 3 Analysis of Effects                 
+
+                              Effect                      DF  Wald Chi-Square  Pr > ChiSq
+                              --------------------  --------  ---------------  ----------
+                              bed_grade                    3           0.1254      0.9886
+                              city_code_hospital          10          14.2399      0.1623
+                              department                   4           5.5992      0.2311
+                              ward_type                    3          11.5849      0.0089
+                              available_extra_room         1           2.1349      0.1440
+
+                                       Analysis of Maximum Likelihood Estimates                                 
+
+       Parameter                                       DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+       --------------------  ------------------  --------  --------  --------------  ---------------  ----------
+       Intercept             81-90                      1   -4.7484           231.3           0.0004      0.9836
+       Intercept             71-80                      1   -4.4219           231.3           0.0004      0.9847
+       Intercept             61-70                      1   -4.1286           231.3           0.0003      0.9858
+       Intercept             51-60                      1   -2.4238           231.3           0.0001      0.9916
+       Intercept             41-50                      1   -1.9841           231.3           0.0001      0.9932
+       Intercept             31-40                      1   -1.0421           231.3           0.0000      0.9964
+       Intercept             21-30                      1    0.7944           231.3           0.0000      0.9973
+       Intercept             11-20                      1    2.9138           231.3           0.0002      0.9900
+       bed_grade             1                          1    0.0413          0.5677           0.0053      0.9420
+       bed_grade             2                          1   -0.0852          0.3726           0.0523      0.8191
+       bed_grade             3                          1    0.0999          0.3891           0.0659      0.7974
+       city_code_hospital    1                          1   -1.2926          0.8174           2.5004      0.1138
+       city_code_hospital    10                         1    0.0222          0.8414           0.0007      0.9789
+       city_code_hospital    11                         1   -0.0780          0.8476           0.0085      0.9267
+       city_code_hospital    13                         1    1.1161          2.7663           0.1628      0.6866
+       city_code_hospital    2                          1   -0.7418          0.6169           1.4456      0.2292
+       city_code_hospital    3                          1    0.9370          0.9885           0.8986      0.3432
+       city_code_hospital    4                          1    0.3245          0.7569           0.1839      0.6681
+       city_code_hospital    5                          1    0.0914          0.7162           0.0163      0.8984
+       city_code_hospital    6                          1   -0.2580          0.6800           0.1439      0.7044
+       city_code_hospital    7                          1   -1.7036          0.6423           7.0340      0.0080
+       department            TB & Chest disease         1    4.9387           231.3           0.0005      0.9830
+       department            anesthesia                 1    1.7535           231.3           0.0001      0.9940
+       department            gynecology                 1    2.4384           231.3           0.0001      0.9916
+       department            radiotherapy               1    4.1149           231.3           0.0003      0.9858
+       ward_type             P                          1    3.3936          1.6043           4.4744      0.0344
+       ward_type             Q                          1   -0.6354          0.6490           0.9584      0.3276
+       ward_type             R                          1   -1.2923          0.5922           4.7624      0.0291
+       ward_type             S                          0         0               .                .           .
+       available_extra_room                             1   -0.3377          0.2311           2.1349      0.1440
+
+                                                  Odds Ratio Estimates                                
+
+                                                                            95% Wald Confidence Limits
+                  Effect                                    Point Estimate                            
+                  ----------------------------------------  --------------  ------------  ------------
+                  bed_grade 1 vs 4                                   1.102         0.190         6.411
+                  bed_grade 2 vs 4                                   0.971         0.267         3.530
+                  bed_grade 3 vs 4                                   1.169         0.322         4.242
+                  city_code_hospital 1 vs 9                          0.056         0.006         0.554
+                  city_code_hospital 10 vs 9                         0.210         0.020         2.166
+                  city_code_hospital 11 vs 9                         0.190         0.021         1.726
+                  city_code_hospital 13 vs 9                         0.627         0.001       274.676
+                  city_code_hospital 2 vs 9                          0.098         0.015         0.645
+                  city_code_hospital 3 vs 9                          0.524         0.045         6.138
+                  city_code_hospital 4 vs 9                          0.284         0.033         2.422
+                  city_code_hospital 5 vs 9                          0.225         0.031         1.634
+                  city_code_hospital 6 vs 9                          0.159         0.020         1.232
+                  city_code_hospital 7 vs 9                          0.037         0.005         0.279
+                  department TB & Chest disease vs surgery        >999.999        <0.001      >999.999
+                  department anesthesia vs surgery                >999.999        <0.001      >999.999
+                  department gynecology vs surgery                >999.999        <0.001      >999.999
+                  department radiotherapy vs surgery              >999.999        <0.001      >999.999
+                  ward_type P vs T                                 128.968         0.100      >999.999
+                  ward_type Q vs T                                   2.295         0.013       397.506
+                  ward_type R vs T                                   1.190         0.008       177.375
+                  ward_type S vs T                                   4.332         0.062       301.482
+                  available_extra_room                               0.713         0.454         1.122
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      72.0  Somers' D     0.450
+                             Percent Discordant      27.0  Gamma         0.455
+                             Percent Tied             1.0  Tau-a         0.361
+                             Pairs                   2537  c             0.725
+
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     4
+
+
+--------
+0.210526
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     5
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          stay            
+                                      Number of Response Levels  9               
+                                      Model                      cumulative logit
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+
+                                        Ordered Value  stay      Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0-10                    5
+                                                    2  11-20                  18
+                                                    3  21-30                  27
+                                                    4  31-40                  11
+                                                    5  41-50                   4
+                                                    6  51-60                  10
+                                                    7  61-70                   1
+                                                    8  71-80                   1
+                                                    9  81-90                   3
+
+                           Probabilities modeled are cumulated over the lower Ordered Values.
+
+                                                Class Level Information
+
+                                                                        Design Variables
+Class                Value
+-------------------  ------------------  --------  --------  --------  --------  --------  --------  --------  --------
+age                  11-20                      1         0         0         0         0         0         0
+                     21-30                      0         1         0         0         0         0         0
+                     31-40                      0         0         1         0         0         0         0
+                     41-50                      0         0         0         1         0         0         0
+                     51-60                      0         0         0         0         1         0         0
+                     61-70                      0         0         0         0         0         1         0
+                     71-80                      0         0         0         0         0         0         1
+                     81-90                     -1        -1        -1        -1        -1        -1        -1
+bed_grade            1                          1         0         0
+                     2                          0         1         0
+                     3                          0         0         1
+                     4                         -1        -1        -1
+city_code_hospital   1                          1         0         0         0         0         0         0         0
+                     10                         0         1         0         0         0         0         0         0
+                     11                         0         0         1         0         0         0         0         0
+                     13                         0         0         0         1         0         0         0         0
+                     2                          0         0         0         0         1         0         0         0
+                     3                          0         0         0         0         0         1         0         0
+                     4                          0         0         0         0         0         0         1         0
+                     5                          0         0         0         0         0         0         0         1
+                     6                          0         0         0         0         0         0         0         0
+                     7                          0         0         0         0         0         0         0         0
+                     9                         -1        -1        -1        -1        -1        -1        -1        -1
+department           TB & Chest disease         1         0         0         0
+                     anesthesia                 0         1         0         0
+                     gynecology                 0         0         1         0
+                     radiotherapy               0         0         0         1
+                     surgery                   -1        -1        -1        -1
+severity_of_illness  Extreme                    1         0
+                     Minor                      0         1
+                     Moderate                  -1        -1
+type_of_admission    Emergency                  1         0
+                     Trauma                     0         1
+                     Urgent                    -1        -1
+ward_type            P                          1         0         0         0
+                     Q                          0         1         0         0
+                     R                          0         0         1         0
+                     S                          0         0         0         1
+                     T                         -1        -1        -1        -1
+
+                                                                        Design Variables
+                              Class                Value
+                              -------------------  ------------------  --------  --------
+                              age                  11-20
+                                                   21-30
+                                                   31-40
+                                                   41-50
+                                                   51-60
+                                                   61-70
+                                                   71-80
+                                                   81-90
+                              bed_grade            1
+                                                   2
+                                                   3
+                                                   4
+                              city_code_hospital   1                          0         0
+                                                   10                         0         0
+                                                   11                         0         0
+                                                   13                         0         0
+                                                   2                          0         0
+                                                   3                          0         0
+                                                   4                          0         0
+                                                   5                          0         0
+                                                   6                          1         0
+                                                   7                          0         1
+                                                   9                         -1        -1
+                              department           TB & Chest disease
+                                                   anesthesia
+                                                   gynecology
+                                                   radiotherapy
+                                                   surgery
+                              severity_of_illness  Extreme
+                                                   Minor
+                                                   Moderate
+                              type_of_admission    Emergency
+                                                   Trauma
+                                                   Urgent
+                              ward_type            P
+                                                   Q
+                                                   R
+                                                   S
+                                                   T
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                    Score Test for the Proportional Odds Assumption
+
+                                    Chi-Square        DF  Pr > ChiSq
+                                    ----------  --------  ----------
+                                       82.9466       238      1.0000
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               302.514                   276.215
+                                  SC                321.570                   376.260
+                                  -2 Log L          286.514                   192.215
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     94.2993        34      <.0001
+                                   Score                54.4768        34      0.0144
+                                   Wald                 51.7438        34      0.0262
+
+                                              Type 3 Analysis of Effects                 
+
+                              Effect                      DF  Wald Chi-Square  Pr > ChiSq
+                              --------------------  --------  ---------------  ----------
+                              age                          7          16.1415      0.0239
+                              bed_grade                    3           1.5080      0.6804
+                              city_code_hospital          10          19.7307      0.0319
+                              department                   4           5.4239      0.2465
+                              severity_of_illness          2           9.6374      0.0081
+                              type_of_admission            2           1.8227      0.4020
+                              ward_type                    3          10.6211      0.0140
+                              admission_deposit            1           2.2813      0.1309
+                              available_extra_room         1           1.2833      0.2573
+                              visitors_with_patien         1          31.1732      <.0001
+
+                                       Analysis of Maximum Likelihood Estimates                                 
+
+       Parameter                                       DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+       --------------------  ------------------  --------  --------  --------------  ---------------  ----------
+       Intercept             0-10                       1   -0.2188           226.0           0.0000      0.9992
+       Intercept             11-20                      1    2.6932           226.0           0.0001      0.9905
+       Intercept             21-30                      1    5.6152           226.0           0.0006      0.9802
+       Intercept             31-40                      1    7.0052           226.0           0.0010      0.9753
+       Intercept             41-50                      1    7.7210           226.0           0.0012      0.9727
+       Intercept             51-60                      1   10.8937           226.0           0.0023      0.9616
+       Intercept             61-70                      1   11.2719           226.0           0.0025      0.9602
+       Intercept             71-80                      1   11.6844           226.0           0.0027      0.9588
+       age                   11-20                      1    0.1979          0.8831           0.0502      0.8227
+       age                   21-30                      1   -1.9903          0.7063           7.9417      0.0048
+       age                   31-40                      1   -0.1032          0.5852           0.0311      0.8600
+       age                   41-50                      1   -0.1213          0.6615           0.0336      0.8545
+       age                   51-60                      1   -1.6104          0.7262           4.9178      0.0266
+       age                   61-70                      1    1.7452          0.9189           3.6071      0.0575
+       age                   71-80                      1    0.2070          0.8525           0.0590      0.8081
+       bed_grade             1                          1    0.6101          0.7160           0.7262      0.3941
+       bed_grade             2                          1   -0.1013          0.4508           0.0505      0.8222
+       bed_grade             3                          1   -0.5320          0.4477           1.4119      0.2347
+       city_code_hospital    1                          1    0.0298          1.0169           0.0009      0.9767
+       city_code_hospital    10                         1   -0.5324          1.0234           0.2706      0.6029
+       city_code_hospital    11                         1    1.3046          0.9795           1.7742      0.1829
+       city_code_hospital    13                         1    4.3197          3.9362           1.2044      0.2725
+       city_code_hospital    2                          1   -0.2035          0.7765           0.0687      0.7932
+       city_code_hospital    3                          1   -2.8384          1.2624           5.0558      0.0245
+       city_code_hospital    4                          1   0.00419          0.9851           0.0000      0.9966
+       city_code_hospital    5                          1   -1.9856          1.0420           3.6314      0.0567
+       city_code_hospital    6                          1    0.3981          0.8111           0.2408      0.6236
+       city_code_hospital    7                          1    2.1754          0.7889           7.6041      0.0058
+       department            TB & Chest disease         1    0.3694           226.0           0.0000      0.9987
+       department            anesthesia                 1   -4.8068           226.0           0.0005      0.9830
+       department            gynecology                 1   -3.7520           226.0           0.0003      0.9868
+       department            radiotherapy               1   -4.5695           226.0           0.0004      0.9839
+       severity_of_illness   Extreme                    1   -1.8476          0.6038           9.3633      0.0022
+       severity_of_illness   Minor                      1    0.7515          0.4211           3.1845      0.0743
+       type_of_admission     Emergency                  1   -0.3718          0.4476           0.6900      0.4061
+       type_of_admission     Trauma                     1    0.5400          0.4224           1.6347      0.2011
+       ward_type             P                          1    1.1041          2.0937           0.2781      0.5980
+       ward_type             Q                          1    2.6110          0.8428           9.5969      0.0019
+       ward_type             R                          1    0.8816          0.7859           1.2583      0.2620
+       ward_type             S                          0         0               .                .           .
+       admission_deposit                                1  4.296E-4        2.845E-4           2.2813      0.1309
+       available_extra_room                             1    0.3244          0.2863           1.2833      0.2573
+       visitors_with_patien                             1   -1.7123          0.3067          31.1732      <.0001
+
+                                                  Odds Ratio Estimates                                
+
+                                                                            95% Wald Confidence Limits
+                  Effect                                    Point Estimate                            
+                  ----------------------------------------  --------------  ------------  ------------
+                  age 11-20 vs 81-90                                 0.228         0.013         3.933
+                  age 21-30 vs 81-90                                 0.026         0.002         0.390
+                  age 31-40 vs 81-90                                 0.169         0.016         1.838
+                  age 41-50 vs 81-90                                 0.166         0.015         1.800
+                  age 51-60 vs 81-90                                 0.037         0.003         0.549
+                  age 61-70 vs 81-90                                 1.073         0.055        20.820
+                  age 71-80 vs 81-90                                 0.230         0.014         3.689
+                  bed_grade 1 vs 4                                   1.799         0.186        17.380
+                  bed_grade 2 vs 4                                   0.883         0.164         4.752
+                  bed_grade 3 vs 4                                   0.574         0.122         2.696
+                  city_code_hospital 1 vs 9                         14.903         1.177       188.663
+                  city_code_hospital 10 vs 9                         8.495         0.434       166.087
+                  city_code_hospital 11 vs 9                        53.329         3.769       754.614
+                  city_code_hospital 13 vs 9                      >999.999         0.152      >999.999
+                  city_code_hospital 2 vs 9                         11.803         1.436        96.988
+                  city_code_hospital 3 vs 9                          0.847         0.061        11.808
+                  city_code_hospital 4 vs 9                         14.527         1.197       176.348
+                  city_code_hospital 5 vs 9                          1.986         0.170        23.197
+                  city_code_hospital 6 vs 9                         21.540         1.735       267.407
+                  city_code_hospital 7 vs 9                        127.387         9.141      >999.999
+                  department TB & Chest disease vs surgery          <0.001        <0.001      >999.999
+                  department anesthesia vs surgery                  <0.001        <0.001      >999.999
+                  department gynecology vs surgery                  <0.001        <0.001      >999.999
+                  department radiotherapy vs surgery                <0.001        <0.001      >999.999
+                  severity_of_illness Extreme vs Moderate            0.053         0.008         0.345
+                  severity_of_illness Minor vs Moderate              0.709         0.220         2.286
+                  type_of_admission Emergency vs Urgent              0.816         0.153         4.357
+                  type_of_admission Trauma vs Urgent                 2.030         0.411        10.036
+                  ward_type P vs T                                 299.086         0.016      >999.999
+                  ward_type Q vs T                                >999.999         0.969      >999.999
+                  ward_type R vs T                                 239.422         0.194      >999.999
+                  ward_type S vs T                                  99.153         0.253      >999.999
+                  admission_deposit                                  1.000         1.000         1.001
+                  available_extra_room                               1.383         0.789         2.424
+                  visitors_with_patien                               0.180         0.099         0.329
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      88.2  Somers' D     0.768
+                             Percent Discordant      11.4  Gamma         0.771
+                             Percent Tied             0.4  Tau-a         0.617
+                             Pairs                   2537  c             0.884
+
+                                                   The Jenner System             15:49 Saturday, December 12, 2026     6
+
+
+--------
+0.315789
